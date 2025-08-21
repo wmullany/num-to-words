@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Number to Words</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/numbers_to_words.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid d-flex align-items-center position-relative">
+                <!-- Left -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Number to Words</a>
+
+                <!-- Middle -->
+                <div class="position-absolute start-50 translate-middle-x">
+                    <ul class="navbar-nav flex-row gap-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Help">Help</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right (optional space for toggler) -->
+                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="container my-5 flex-grow-1">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+<footer class="text-center py-3 border-top mt-auto">
+    &copy; @DateTime.Now.Year Number to Words Converter —
+    Created by Will Mullany
+    <a href="mailto:mullanywill@gmail.com">Email</a> |
+    <a href="https://github.com/wmullany" target="_blank">GitHub</a> |
+    <a href="https://linkedin.com/in/will-mullany-852b4234b" target="_blank">LinkedIn</a>
+</footer>
+
+
+</html>

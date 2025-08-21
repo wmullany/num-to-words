@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "Convert Number to Words";
+}
+
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+    <h3 class="text-center mb-4">Convert Your Number to Words</h3>
+
+    @using (Html.BeginForm("Index", "Home", FormMethod.Post, new { @class = "text-center" }))
+    {
+        <div class="mb-3">
+            <label for="number" class="form-label fw-semibold">Enter a number</label>
+            @Html.TextBox("number", null, new { @class = "form-control text-center", type = "number", step = "any", placeholder = "e.g. 123.45" })
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Convert</button>
+    }
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-success mt-4 text-center">
+            <strong>@ViewBag.Result</strong>
+        </div>
+    }
+</div>
